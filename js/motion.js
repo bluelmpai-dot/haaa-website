@@ -3,12 +3,9 @@
   "use strict";
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const finePointer = window.matchMedia("(pointer: fine)").matches;
   const hero = document.querySelector(".hero");
   const heroCenter = document.querySelector(".hero__center");
 
-  const WHEEL_SPEED = 2;
-  const LINE_HEIGHT_PX = 16;
   const HERO_SCALE_LOSS = 0.08;
   const HERO_DRIFT = 0.25;
   const OBJECT_DEPTH_RANGE = [0.06, 0.2];
@@ -102,23 +99,6 @@
       framePending = false;
       render();
     });
-  }
-
-  // Keep non-wheel input native while giving vertical wheel input a stronger response.
-  function scrollsSideways(event) {
-    if (Math.abs(event.deltaX) <= Math.abs(event.deltaY) && !event.shiftKey) return false;
-    return Boolean(event.target.closest(".strip__row, .skin-row"));
-  }
-
-  function onWheel(event) {
-    if (event.ctrlKey || scrollsSideways(event)) return;
-    event.preventDefault();
-    const unit = event.deltaMode === 1 ? LINE_HEIGHT_PX : event.deltaMode === 2 ? window.innerHeight : 1;
-    window.scrollBy(0, event.deltaY * unit * WHEEL_SPEED);
-  }
-
-  if (finePointer && !reduceMotion) {
-    window.addEventListener("wheel", onWheel, { passive: false });
   }
 
   window.addEventListener("scroll", () => {
