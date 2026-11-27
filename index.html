@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>HAAA</title>
+  <meta name="description" content="Haaa is a habit tracker with a day bot who gets more nervous as the day runs out. Start a habit or break one.">
+  <link rel="icon" href="assets/icon.png">
+  <link rel="apple-touch-icon" href="assets/icon.png">
+  <link rel="stylesheet" href="fonts/fonts.css?v=1">
+  <link rel="stylesheet" href="styles.css?v=31">
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="#top" aria-label="Haaa home">
+      <svg class="bot bot--tiny" data-bot data-face="happy" aria-hidden="true"></svg>
+      <span>Haaa</span>
+    </a>
+    <a class="pill pill--small" href="#get">Get the app</a>
+  </header>
+
+  <main id="top">
+    <!-- Hero: the splash screen, a field of solid objects in a random habit color -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="field" id="field" aria-hidden="true"></div>
+      <div class="hero__center">
+        <h1 id="hero-title" class="word" aria-label="Haaa">
+          <span>H</span><span>A</span><span>A</span><span>A</span>
+        </h1>
+      </div>
+      <a class="pill hero__go" href="#screens">Let's go</a>
+    </section>
+
+    <!-- How it works: three steps, each with a real screen rising out of its card -->
+    <section class="steps" id="screens" aria-labelledby="steps-title">
+      <div class="wrap">
+        <p class="tag reveal">How it works</p>
+        <h2 id="steps-title" class="shout big reveal">Three steps.<br>Every day.</h2>
+        <ol class="steps__grid" data-stagger>
+          <li class="step reveal" style="--c:var(--yellow)">
+            <span class="step__num">01</span>
+            <h3 class="shout">Pick a habit</h3>
+            <p>Start one or break one. Give it an icon and one of eight colors.</p>
+            <figure class="step__phone"><img src="assets/screens/customize.jpg" width="640" height="1391" alt="Choosing an icon and a color for a habit" loading="lazy"></figure>
+          </li>
+          <li class="step reveal" style="--c:var(--pink)">
+            <span class="step__num">02</span>
+            <h3 class="shout">Hold to check in</h3>
+            <p>Press and hold its chunky 3D object. It fills with color.</p>
+            <figure class="step__phone"><img src="assets/screens/today-chalk.jpg" width="640" height="1391" alt="The Read habit done for today, with a purple 3D book" loading="lazy"></figure>
+          </li>
+          <li class="step reveal" style="--c:var(--teal)">
+            <span class="step__num">03</span>
+            <h3 class="shout">Watch it grow</h3>
+            <p>Every day you keep adds a floor to a little building.</p>
+            <figure class="step__phone"><img src="assets/screens/building.jpg" width="640" height="1391" alt="A 3D lighthouse being built, 14 of 60 days" loading="lazy"></figure>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Same habit in two skins: drag to compare real screens -->
+    <section class="compare" aria-labelledby="compare-title">
+      <div class="wrap split">
+        <div class="copy reveal">
+          <p class="tag">Light &amp; dark</p>
+          <h2 id="compare-title" class="shout big">Same habit.<br>Your look.</h2>
+          <p class="lede">Seven skins, each in light and dark. Drag across the phone to watch Chalk turn into Ink.</p>
+        </div>
+        <figure class="phone phone--big reveal" data-reveal="scale">
+          <div class="compare__stage" id="compare-stage">
+            <img src="assets/screens/today-chalk.jpg" width="640" height="1391" alt="The Read habit in the light Chalk skin" loading="lazy">
+            <img class="compare__top" src="assets/screens/today-ink.jpg" width="640" height="1391" alt="The same habit in the dark Ink skin" loading="lazy">
+            <span class="compare__label compare__label--l">Chalk</span>
+            <span class="compare__label compare__label--r">Ink</span>
+            <span class="compare__handle" aria-hidden="true"></span>
+            <input class="compare__range" id="compare-range" type="range" min="0" max="100" value="50" aria-label="Slide between the Chalk and Ink skins">
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Start or break -->
+    <section class="kinds" aria-labelledby="kinds-title">
+      <div class="wrap">
+        <h2 id="kinds-title" class="shout big reveal">Start one.<br>Or break one.</h2>
+        <div class="kinds__grid">
+          <article class="kind-card kind-card--start reveal" data-reveal="left">
+            <h3 class="shout">Start a habit</h3>
+            <ul>
+              <li><span class="dot" style="--c:var(--pink)"></span>Read 10 Pages</li>
+              <li><span class="dot" style="--c:var(--green)"></span>Take a Walk</li>
+              <li><span class="dot" style="--c:var(--blue)"></span>Drink Water</li>
+            </ul>
+          </article>
+          <article class="kind-card kind-card--break reveal" data-reveal="right">
+            <h3 class="shout">Break a habit</h3>
+            <ul>
+              <li><span class="dot" style="--c:var(--orange)"></span>No Late Snacks</li>
+              <li><span class="dot" style="--c:var(--purple)"></span>No Phone in Bed</li>
+              <li><span class="dot" style="--c:var(--red)"></span>No Soda</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- The dial: real screens per section -->
+    <section class="dial" aria-labelledby="dial-title">
+      <div class="wrap split">
+        <div class="copy reveal">
+          <p class="tag">One screen</p>
+          <h2 id="dial-title" class="shout big">Turn<br>the dial.</h2>
+          <p class="lede">Everything lives on a single screen. Spin the dial at the bottom and the whole thing follows.</p>
+          <div class="tabs" role="tablist" aria-label="App sections">
+            <button class="chip is-on" role="tab" aria-selected="true" aria-controls="dial-shot" data-shot="today-ink" data-note="Hold the object to check in. It fills with your habit's color.">Today</button>
+            <button class="chip" role="tab" aria-selected="false" aria-controls="dial-shot" data-shot="building" data-note="Every day you keep adds a floor. Finish a lighthouse, then a windmill, then a temple.">Build</button>
+            <button class="chip" role="tab" aria-selected="false" aria-controls="dial-shot" data-shot="year" data-note="All 365 days on one wheel, with your streak in the middle.">Year</button>
+            <button class="chip" role="tab" aria-selected="false" aria-controls="dial-shot" data-shot="customize" data-note="Pick an icon and one of eight colors for each habit.">Customize</button>
+          </div>
+          <p class="dial__note" id="dial-note" aria-live="polite">Hold the object to check in. It fills with your habit's color.</p>
+        </div>
+        <figure class="phone phone--big reveal" data-reveal="scale" id="dial-shot" role="tabpanel">
+          <img id="dial-img" src="assets/screens/today-ink.jpg" width="640" height="1391" alt="Today: the Read habit done, with a purple 3D book" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <!-- iPhone Duo: closed outer screen, open inner screen -->
+    <section class="duo" id="duo" aria-labelledby="duo-title">
+      <div class="wrap">
+        <div class="duo__copy reveal">
+          <p class="tag">iPhone Duo</p>
+          <h2 id="duo-title" class="shout big">Fold it.<br>Unfold it.</h2>
+          <p class="lede">Closed, Haaa fits the outer screen. Open it up and the whole thing stretches across the big one.</p>
+          <div class="tabs" role="tablist" aria-label="iPhone Duo views">
+            <button class="chip is-on" role="tab" aria-selected="true" aria-controls="duo-stage" data-duo="closed">Closed</button>
+            <button class="chip" role="tab" aria-selected="false" aria-controls="duo-stage" data-duo="duo-open-today">Open · Today</button>
+            <button class="chip" role="tab" aria-selected="false" aria-controls="duo-stage" data-duo="duo-open-build">Open · Build</button>
+            <button class="chip" role="tab" aria-selected="false" aria-controls="duo-stage" data-duo="duo-open-year">Open · Year</button>
+          </div>
+        </div>
+        <div class="duo__stage reveal" data-reveal="scale" id="duo-stage" role="tabpanel">
+          <figure class="device device--closed">
+            <img src="assets/screens/duo-closed.jpg" width="600" height="873" alt="Haaa on the iPhone Duo outer screen: Read 20 minutes, done" loading="lazy">
+          </figure>
+          <figure class="device device--open">
+            <img id="duo-open-img" src="assets/screens/duo-open-today.jpg" width="1200" height="844" alt="Haaa across the open iPhone Duo inner screen: Read 20 minutes with a 3D book" loading="lazy">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- iPad: landscape and portrait, real screens -->
+    <section class="ipad" id="ipad" aria-labelledby="ipad-title">
+      <div class="wrap">
+        <div class="ipad__copy reveal">
+          <p class="tag">iPad</p>
+          <h2 id="ipad-title" class="shout big">Room to<br>grow.</h2>
+          <p class="lede">Haaa runs full screen on iPad, in portrait or landscape. The year wheel has never looked bigger.</p>
+        </div>
+        <div class="ipad__stage reveal" data-reveal="scale">
+          <figure class="tablet tablet--land">
+            <img src="assets/screens/ipad-land-today.jpg?v=2" width="1400" height="1050" alt="Haaa on iPad in landscape: Read 20 minutes, done, with a 3D book and the week dial" loading="lazy">
+          </figure>
+          <figure class="tablet tablet--port" data-depth="0.08">
+            <img src="assets/screens/ipad-port-year.jpg" width="800" height="1066" alt="Haaa on iPad in portrait: the year wheel with a 57 day streak" loading="lazy">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <h2 id="features-title" class="shout big reveal">Little things,<br>done right.</h2>
+        <div class="tiles" data-stagger>
+          <article class="tile reveal" style="--c:var(--teal)">
+            <div class="tile__art" data-object="ball"></div>
+            <h3 class="shout">Solid little objects</h3>
+            <p>Each habit gets its own chunky 3D thing. Hold it and it fills with color.</p>
+          </article>
+          <article class="tile reveal" style="--c:var(--pink)">
+            <div class="tile__art" data-object="heart"></div>
+            <h3 class="shout">A year at a glance</h3>
+            <p>Every day you showed up, all 365 of them, in one view.</p>
+          </article>
+          <article class="tile reveal" style="--c:var(--yellow)">
+            <div class="tile__art" data-object="star"></div>
+            <h3 class="shout">Widgets that care</h3>
+            <p>Check off a habit right from your Home Screen. The bot redraws as its mood shifts.</p>
+          </article>
+          <article class="tile reveal" style="--c:var(--blue)">
+            <div class="tile__art" data-object="note"></div>
+            <h3 class="shout">Clicks &amp; confetti</h3>
+            <p>Soft sounds and haptics for every tap, and a party when you finish.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skins -->
+    <section class="skins" id="skins" aria-labelledby="skins-title">
+      <div class="wrap">
+        <p class="tag reveal">Seven skins</p>
+        <h2 id="skins-title" class="shout big reveal">Dress it up.</h2>
+        <p class="lede reveal">Chalk, Ink, Flood, Mono, Peony, Bee and Grape. Light, dark, or let your iPhone decide.</p>
+      </div>
+      <div class="skin-row" id="skin-row" role="listbox" aria-label="Skins"></div>
+    </section>
+    <!-- Wallpaper teaser -->
+    <section class="wp-teaser" aria-labelledby="wp-teaser-title">
+      <div class="wrap wp-teaser__inner">
+        <div class="reveal">
+          <p class="tag">Wallpapers</p>
+          <h2 id="wp-teaser-title" class="shout big">Your name.<br>Your wallpaper.</h2>
+          <p class="lede">Swap HAAA for your own name, pick a color, and download a wallpaper for your phone, tablet or desktop.</p>
+        </div>
+        <a class="pill wp-teaser__cta reveal" href="wallpaper.html">Make one</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot" id="get" aria-labelledby="foot-title">
+    <div class="foot__marquee" aria-hidden="true">
+      <div class="foot__track" id="foot-track"></div>
+    </div>
+
+    <div class="wrap foot__grid">
+      <div class="foot__brand">
+        <a class="foot__logo" href="#top">
+          <svg class="bot" data-bot data-face="happy" aria-hidden="true"></svg>
+          <span id="foot-title">Haaa</span>
+        </a>
+        <p class="foot__line">Start a habit. Break a habit.<br>Watch the days add up.</p>
+        <a class="pill foot__store" href="#" aria-label="Download on the App Store">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>
+          Download
+        </a>
+      </div>
+      <nav class="foot__col" aria-label="Explore">
+        <h3 class="foot__head">Explore</h3>
+        <a href="#screens">Screens</a>
+        <a href="#skins">Skins</a>
+        <a href="#duo">iPhone Duo</a>
+        <a href="#ipad">iPad</a>
+        <a href="wallpaper.html">Wallpapers</a>
+      </nav>
+      <nav class="foot__col" aria-label="Help">
+        <h3 class="foot__head">Help</h3>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+
+    <div class="wrap foot__base">
+      <span>© 2026 Haaa. Made for people who keep showing up.</span>
+      <a class="foot__top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+
+    <div class="foot__peek" id="foot-peek" aria-hidden="true">
+      <svg class="bot foot__bot" id="foot-bot" data-bot data-face="open"></svg>
+    </div>
+  </footer>
+
+  <script src="js/bot.js?v=4"></script>
+  <script src="js/objects.js?v=4"></script>
+  <script src="js/main.js?v=7"></script>
+  <script src="js/motion.js?v=8"></script>
+  <script src="js/nav.js?v=3"></script>
+</body>
+</html>

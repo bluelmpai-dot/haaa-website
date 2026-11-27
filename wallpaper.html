@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>HAAA</title>
+  <meta name="description" content="Make your own Haaa wallpaper for iPhone, iPad and desktop. Type your name, pick a color and download it.">
+  <link rel="icon" href="assets/icon.png">
+  <link rel="apple-touch-icon" href="assets/icon.png">
+  <link rel="stylesheet" href="fonts/fonts.css?v=1">
+  <link rel="stylesheet" href="styles.css?v=33">
+</head>
+<body class="wp-page">
+  <header class="bar">
+    <a class="brand" href="index.html" aria-label="Haaa home">
+      <svg class="bot bot--tiny" data-bot data-face="happy" aria-hidden="true"></svg>
+      <span>Haaa</span>
+    </a>
+    <a class="pill pill--small" href="index.html#get">Get the app</a>
+  </header>
+
+  <main>
+    <section class="studio" aria-labelledby="page-title">
+      <div class="wrap studio__grid">
+        <div class="studio__stage">
+        <figure class="wp__preview" aria-label="Wallpaper preview">
+          <div class="wp__device" id="wp-device" data-device="phone">
+            <canvas id="wp-canvas" role="img" aria-label="Preview of your wallpaper"></canvas>
+          </div>
+          <figcaption class="wp__dims" id="wp-dims"></figcaption>
+        </figure>
+        </div>
+        <form class="wp__controls studio__panel" id="wp-form" autocomplete="off" novalidate>
+          <div class="studio__intro">
+            <p class="tag">Wallpaper maker</p>
+            <h1 id="page-title" class="shout studio__title">Make it yours</h1>
+            <p class="studio__lede">Your name in big 3D letters, on any color, for any screen.</p>
+          </div>
+          <div class="wp__group" role="group" aria-labelledby="wp-step-1">
+            <p class="wp__label" id="wp-step-1"><span class="wp__step">1</span>Device</p>
+            <div class="wp__seg" role="radiogroup" aria-label="Device">
+              <label><input type="radio" name="device" value="phone" checked><span>Phone</span></label>
+              <label><input type="radio" name="device" value="tablet"><span>Tablet</span></label>
+              <label><input type="radio" name="device" value="desktop"><span>Desktop</span></label>
+            </div>
+            <label class="wp__label wp__label--sub" for="wp-size">Screen size</label>
+            <select id="wp-size" class="wp__select" name="size"></select>
+          </div>
+
+          <div class="wp__group">
+            <label class="wp__label" for="wp-text"><span class="wp__step">2</span>Your text</label>
+            <input id="wp-text" class="wp__input" name="text" type="text" maxlength="12" value="HAAA" placeholder="Your name" spellcheck="false" aria-describedby="wp-text-hint">
+            <p class="wp__hint" id="wp-text-hint">Up to 12 characters. Shorter names get bigger letters.</p>
+          </div>
+
+          <div class="wp__group" role="group" aria-labelledby="wp-step-2">
+            <p class="wp__label" id="wp-step-2"><span class="wp__step">3</span>Background</p>
+            <div class="wp__swatches" id="wp-swatches" role="radiogroup" aria-label="Background color"></div>
+            <label class="wp__custom">
+              <input id="wp-color" type="color" value="#33ccb8" aria-label="Custom background color">
+              <span>Custom color</span>
+            </label>
+          </div>
+
+          <div class="wp__group" role="group" aria-labelledby="wp-step-3">
+            <p class="wp__label" id="wp-step-3"><span class="wp__step">4</span>Letters</p>
+            <div class="wp__seg" role="radiogroup" aria-label="Letter color">
+              <label><input type="radio" name="ink" value="dark" checked><span>Dark</span></label>
+              <label><input type="radio" name="ink" value="light"><span>Light</span></label>
+            </div>
+            <label class="wp__custom">
+              <input id="wp-ink" type="color" value="#2c2c2c" aria-label="Custom letter color">
+              <span>Custom color</span>
+            </label>
+          </div>
+
+          <div class="wp__group" role="group" aria-labelledby="wp-step-4">
+            <p class="wp__label" id="wp-step-4"><span class="wp__step">5</span>Objects</p>
+            <label class="wp__toggle"><input id="wp-objects" type="checkbox" checked><span>Show objects</span></label>
+            <label class="wp__label wp__label--sub" for="wp-amount">How many</label>
+            <input id="wp-amount" class="wp__range" type="range" min="4" max="24" step="1" value="14">
+            <label class="wp__label wp__label--sub" for="wp-scale">How big</label>
+            <input id="wp-scale" class="wp__range" type="range" min="60" max="140" step="5" value="100">
+            <button class="chip wp__shuffle" id="wp-shuffle" type="button">Shuffle objects</button>
+          </div>
+
+          <div class="wp__actions">
+            <button class="pill wp__download" id="wp-download" type="button">Download wallpaper</button>
+            <p class="wp__hint" id="wp-status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot foot--page" aria-labelledby="foot-title">
+    <div class="wrap foot__grid">
+      <div class="foot__brand">
+        <a class="foot__logo" href="index.html">
+          <svg class="bot" data-bot data-face="happy" aria-hidden="true"></svg>
+          <span id="foot-title">Haaa</span>
+        </a>
+        <p class="foot__line">Start a habit. Break a habit.<br>Watch the days add up.</p>
+      </div>
+      <nav class="foot__col" aria-label="Explore">
+        <h3 class="foot__head">Explore</h3>
+        <a href="index.html#screens">Screens</a>
+        <a href="index.html#skins">Skins</a>
+        <a href="index.html#duo">iPhone Duo</a>
+        <a href="index.html#ipad">iPad</a>
+        <a href="wallpaper.html" aria-current="page">Wallpapers</a>
+      </nav>
+      <nav class="foot__col" aria-label="Help">
+        <h3 class="foot__head">Help</h3>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+    <div class="wrap foot__base">
+      <span>© 2026 Haaa. Made for people who keep showing up.</span>
+      <a class="foot__top" href="#">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+
+  <script src="js/bot.js?v=4"></script>
+  <script src="js/objects.js?v=4"></script>
+  <script src="js/page.js?v=1"></script>
+  <script src="js/wallpaper.js?v=7"></script>
+  <script src="js/nav.js?v=3"></script>
+</body>
+</html>
