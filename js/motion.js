@@ -1,17 +1,11 @@
-/* Motion: eased wheel scrolling, calm parallax, headline lines, reveals. */
+/* Motion: native scrolling, calm parallax, headline lines, reveals. */
 (function () {
   "use strict";
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const finePointer = window.matchMedia("(pointer: fine)").matches;
-  const root = document.documentElement;
   const hero = document.querySelector(".hero");
   const heroCenter = document.querySelector(".hero__center");
 
-  /** How much of the remaining distance the page covers each frame. Lower is softer. */
-  const SCROLL_EASE = 0.085;
-  const SCROLL_REST = 0.4;
-  const LINE_HEIGHT_PX = 16;
   const HERO_SCALE_LOSS = 0.08;
   const HERO_DRIFT = 0.25;
   const OBJECT_DEPTH_RANGE = [0.06, 0.2];
@@ -107,74 +101,8 @@
     });
   }
 
-  // ---------- Eased wheel scrolling (mouse and trackpad only; touch stays native) ----------
-  const smooth = { on: finePointer && !reduceMotion, target: window.scrollY, current: window.scrollY, running: false };
-  const maxScroll = () => root.scrollHeight - window.innerHeight;
-  const clamp = (value) => Math.min(maxScroll(), Math.max(0, value));
-
-  function step() {
-    smooth.current += (smooth.target - smooth.current) * SCROLL_EASE;
-    if (Math.abs(smooth.target - smooth.current) < SCROLL_REST) smooth.current = smooth.target;
-    window.scrollTo(0, smooth.current);
-    render();
-    if (smooth.current === smooth.target) {
-      smooth.running = false;
-      return;
-    }
-    requestAnimationFrame(step);
-  }
-
-  function glideTo(y) {
-    smooth.target = clamp(y);
-    if (smooth.running) return;
-    smooth.running = true;
-    smooth.current = window.scrollY;
-    requestAnimationFrame(step);
-  }
-
-  /** A sideways scroller under the pointer keeps its own horizontal wheel movement. */
-  function scrollsSideways(event) {
-    if (Math.abs(event.deltaX) <= Math.abs(event.deltaY) && !event.shiftKey) return false;
-    return Boolean(event.target.closest(".strip__row, .skin-row"));
-  }
-
-  function onWheel(event) {
-    if (event.ctrlKey || scrollsSideways(event)) return;
-    event.preventDefault();
-    const unit = event.deltaMode === 1 ? LINE_HEIGHT_PX : event.deltaMode === 2 ? window.innerHeight : 1;
-    const base = smooth.running ? smooth.target : window.scrollY;
-    glideTo(base + event.deltaY * unit);
-  }
-
-  function onAnchorClick(event) {
-    const link = event.target.closest('a[href^="#"]');
-    if (!link) return;
-    const id = link.getAttribute("href").slice(1);
-    // A bare "#" is a placeholder (the App Store link until there is one): stay put.
-    if (!id) {
-      event.preventDefault();
-      return;
-    }
-    const destination = document.getElementById(id);
-    if (!destination) return;
-    event.preventDefault();
-    glideTo(destination.getBoundingClientRect().top + window.scrollY);
-    history.replaceState(null, "", `#${id}`);
-  }
-
-  if (smooth.on) {
-    // Native smooth-scroll would fight the per-frame positioning.
-    root.style.scrollBehavior = "auto";
-    window.addEventListener("wheel", onWheel, { passive: false });
-    document.addEventListener("click", onAnchorClick);
-  }
-
-  // Keyboard, scrollbar and touch scrolling stay native; keep the glide in step with them.
+  // Keep wheel, trackpad, keyboard and touch scrolling native, matching Cosmos's direct vertical feel.
   window.addEventListener("scroll", () => {
-    if (!smooth.running) {
-      smooth.target = window.scrollY;
-      smooth.current = window.scrollY;
-    }
     requestRender();
   }, { passive: true });
 
